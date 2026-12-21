@@ -2,6 +2,28 @@
 
 source /broad/software/scripts/useuse
 
+
+## July 29, 2026
+## 
+# with breaks in y-axis
+# at 20
+# revision_orig_breaks20_2026,  Miami_Plot.EAF.gray_n_black.break_at20.py 
+# revision_orig_breaks2026 Miami_Plot.EAF.gray_n_black.breaks.py
+# myOutDir="/medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/manhattan/revision_orig_breaks20_2026"; myGWASlist="/medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/list.of_summary.2026.list";while read eaf; do qsub -R y -wd /medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/tmpdir -N orig_breaks20.plot_manhattan_eaf${eaf} -l h_rt=01:00:00 -l h_vmem=30G -pe smp 1 -binding linear:1 -t 1-$(wc -l ${myGWASlist} | awk '{print $1}') /medpop/esp2/mesbah/tools/meta-gwas-of-clonal-hematopoiesis/03.Meta-Analysis/03.Plots/plot_metaGWAS.python3.EAF.sh ${myGWASlist} ${myOutDir} /medpop/esp2/mesbah/tools/meta-gwas-of-clonal-hematopoiesis/03.Meta-Analysis/03.Plots/Miami_Plot.EAF.gray_n_black.break_at20.py ${eaf}; done < <(echo -e "0.01\n0.005\n0.002\n0.001")
+
+## dynamic
+#  myOutDir="/medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/manhattan/revision_orig_breaks2026_v2"; myGWASlist="/medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/list.of_summary.2026.list";while read eaf; do qsub -R y -wd /medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/tmpdir -N v2.orig_breaks.plot_manhattan_eaf${eaf} -l h_rt=01:00:00 -l h_vmem=30G -pe smp 1 -binding linear:1 -t 1-$(wc -l ${myGWASlist} | awk '{print $1}') /medpop/esp2/mesbah/tools/meta-gwas-of-clonal-hematopoiesis/03.Meta-Analysis/03.Plots/plot_metaGWAS.python3.EAF.sh ${myGWASlist} ${myOutDir} /medpop/esp2/mesbah/tools/meta-gwas-of-clonal-hematopoiesis/03.Meta-Analysis/03.Plots/Miami_Plot.EAF.gray_n_black.breaks.py ${eaf}; done < <(echo -e "0.01\n0.005\n0.002\n0.001")
+# revision_orig_breaks2026 Miami_Plot.EAF.gray_n_black.breaks.py
+# myOutDir="/medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/manhattan/revision_orig_breaks2026"; myGWASlist="/medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/list.of_summary.2026.list";while read eaf; do qsub -R y -wd /medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/tmpdir -N orig_breaks.plot_manhattan_eaf${eaf} -l h_rt=01:00:00 -l h_vmem=30G -pe smp 1 -binding linear:1 -t 1-$(wc -l ${myGWASlist} | awk '{print $1}') /medpop/esp2/mesbah/tools/meta-gwas-of-clonal-hematopoiesis/03.Meta-Analysis/03.Plots/plot_metaGWAS.python3.EAF.sh ${myGWASlist} ${myOutDir} /medpop/esp2/mesbah/tools/meta-gwas-of-clonal-hematopoiesis/03.Meta-Analysis/03.Plots/Miami_Plot.EAF.gray_n_black.breaks.py ${eaf}; done < <(echo -e "0.01\n0.005\n0.002\n0.001")
+
+## revision_orig_2026; Miami_Plot.EAF.gray_n_black.py
+# myOutDir="/medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/manhattan/revision_orig_2026"; myGWASlist="/medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/list.of_summary.2026.list";while read eaf; do qsub -R y -wd /medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/tmpdir -N orig.plot_manhattan_eaf${eaf} -l h_rt=01:00:00 -l h_vmem=30G -pe smp 1 -binding linear:1 -t 1-$(wc -l ${myGWASlist} | awk '{print $1}') /medpop/esp2/mesbah/tools/meta-gwas-of-clonal-hematopoiesis/03.Meta-Analysis/03.Plots/plot_metaGWAS.python3.EAF.sh ${myGWASlist} ${myOutDir} /medpop/esp2/mesbah/tools/meta-gwas-of-clonal-hematopoiesis/03.Meta-Analysis/03.Plots/Miami_Plot.EAF.gray_n_black.py ${eaf}; done < <(echo -e "0.01\n0.005\n0.002\n0.001")
+
+# bidirectional
+# /medpop/esp2/mesbah/tools/meta-gwas-of-clonal-hematopoiesis/03.Meta-Analysis/03.Plots/Miami_Plot.bidirectional_z.EAF.py
+# myOutDir="/medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/manhattan/revision_2026"; myGWASlist="/medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/list.of_summary.2026.list";while read eaf; do qsub -R y -wd /medpop/esp2/mesbah/projects/Meta_GWAS/MetaGWAS_N900k/plots/tmpdir -N plot_manhattan_eaf${eaf} -l h_rt=2:00:00 -l h_vmem=30G -pe smp 1 -binding linear:1 -t 1-$(wc -l ${myGWASlist} | awk '{print $1}') /medpop/esp2/mesbah/tools/meta-gwas-of-clonal-hematopoiesis/03.Meta-Analysis/03.Plots/plot_metaGWAS.python3.EAF.sh ${myGWASlist} ${myOutDir} /medpop/esp2/mesbah/tools/meta-gwas-of-clonal-hematopoiesis/03.Meta-Analysis/03.Plots/Miami_Plot.bidirectional_z.EAF.py ${eaf}; done < <(echo -e "0.01\n0.005\n0.002\n0.001")
+
+####
 # use Bcftools
 
 # use Tabix

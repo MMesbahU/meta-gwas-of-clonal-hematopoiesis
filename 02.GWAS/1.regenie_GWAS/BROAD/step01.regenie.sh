@@ -2,14 +2,26 @@
 
 ##########################################################################
 source /broad/software/scripts/useuse
-use Anaconda
+
+source /home/unix/muddin/.bashrc
+
+use Anaconda3
+
 ## to install
 # conda create -n regenie_env -c conda-forge -c bioconda regenie
-## Update from v3.1g to v3.1.3g
+## Update from v3.1g to v3.1.3g to 4.1
 # conda update -n regenie_env -c conda-forge -c bioconda regenie
 # conda update -n base conda
-source activate regenie_env
+# source activate regenie_env
+# source activate /home/unix/muddin/micromamba/envs/regenie_env
+# conda init bash
+
+conda activate regenie_env
 #########################################################################
+
+### Revision: 2026 ####
+# ###ancestry="MultiAnc";Nodes=6; qsub -wd /broad/hptmp/mesbah/dataset/mesbah_medpop_esp/GWAS_CHIP/inputUKB/2024_ukbb/step1 -R y -l h_vmem=20G -l h_rt=72:00:00 -pe smp ${Nodes} -binding linear:${Nodes} -N step1.${ancestry}.ukb200k /medpop/esp2/mesbah/tools/meta-gwas-of-clonal-hematopoiesis/02.GWAS/1.regenie_GWAS/BROAD/step01.regenie.sh /broad/hptmp/mesbah/dataset/mesbah_medpop_esp/gcp_files/ukb450/ukb_v2_GT_chr1_22 /medpop/esp2/mesbah/datasets/CHIP/UKBB/ukb450_2023/CH_phenoCovar.ukb200k_N193342.28cols.03_05_2024.tsv.gz "hasCH,hasCHvaf10,hasDNMT3A,hasTET2,hasASXL1,hasSF,hasDDR" "PC{1:10},Age_at_recruitment,sqrtAge_at_recruitment" "Genetic_Sex,Batch,GenoBatch,knn" /broad/hptmp/mesbah/dataset/mesbah_medpop_esp/GWAS_CHIP/inputUKB/2024_ukbb/geno_qc/qc_pass_snps.MultiAnc.chr1_22.maf01_hwe1e20_geno10pct.snplist /broad/hptmp/mesbah/dataset/mesbah_medpop_esp/GWAS_CHIP/inputUKB/2024_ukbb/qc_pass_ukb_MultiAnc_samples.v2.id 1000 /broad/hptmp/mesbah/dataset/mesbah_medpop_esp/GWAS_CHIP/inputUKB/2024_ukbb/step1/${ancestry} ${Nodes}
+#####
 
 ## Genotype QC in "prep_MGBB.sh"
 #### MGBB
@@ -72,7 +84,7 @@ cpus=${10}
 echo -e "Job started at: $(date)"
 Job_START=$(date +%s)
 #########
-# mkdir -p ${OUTPUT_PATH}
+mkdir -p ${OUTPUT_PATH}
 ## Run Regenie
 regenie \
 	--step 1 \
